@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
     "corsheaders",
+    "drf_spectacular",
     # Local
     "apps.users",
 ]
@@ -152,6 +153,34 @@ REST_FRAMEWORK = {
     "DEFAULT_THROTTLE_RATES": {
         "anon": "30/minute",
         "user": "120/minute",
+    },
+    "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
+}
+
+# drf-spectacular (OpenAPI / Swagger)
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Easy Form API",
+    "DESCRIPTION": (
+        "Authentication and authorization API for the Easy Form project. "
+        "Register, log in with JWT, refresh/verify tokens, manage your "
+        "password, and log out (blacklist refresh token)."
+    ),
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+    "COMPONENT_SPLIT_REQUEST": True,
+    "SCHEMA_PATH_PREFIX": r"/api",
+    "TAGS": [
+        {"name": "auth", "description": "JWT login, refresh, verify, logout"},
+        {"name": "users", "description": "Registration, profile, password"},
+    ],
+    "SECURITY": [{"jwtAuth": []}],
+    "SECURITY_DEFINITIONS": {
+        "jwtAuth": {
+            "type": "http",
+            "scheme": "bearer",
+            "bearerFormat": "JWT",
+            "description": "Paste the access token from `/api/auth/jwt/create/`.",
+        }
     },
 }
 
